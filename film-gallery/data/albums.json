@@ -1,0 +1,49 @@
+{
+  "title": "我的胶片摄影集",
+  "rolls": [
+    { "id": "kodak-portra-400", "name": "Portra 400 · 夏日" },
+    { "id": "fuji-c200", "name": "Fuji C200 · 日常" }
+  ],
+  "types": [
+    { "id": "street", "name": "扫街" },
+    { "id": "landscape", "name": "风景" },
+    { "id": "portrait", "name": "人像" }
+  ],
+  "photos": [
+    {
+      "thumb": "images/thumbs/portra01.jpg",
+      "full": "images/full/portra01.jpg",
+      "caption": "海边 · 2025",
+      "roll": "kodak-portra-400",
+      "type": "landscape"
+    },
+    {
+      "thumb": "images/thumbs/portra02.jpg",
+      "full": "images/full/portra02.jpg",
+      "caption": "巷口光影 · 2025",
+      "roll": "kodak-portra-400",
+      "type": "street"
+    },
+    {
+      "thumb": "images/thumbs/portra03.jpg",
+      "full": "images/full/portra03.jpg",
+      "caption": "她的侧脸 · 2025",
+      "roll": "kodak-portra-400",
+      "type": "portrait"
+    },
+    {
+      "thumb": "images/thumbs/c200_01.jpg",
+      "full": "images/full/c200_01.jpg",
+      "caption": "街角咖啡 · 2024",
+      "roll": "fuji-c200",
+      "type": "street"
+    },
+    {
+      "thumb": "images/thumbs/c200_02.jpg",
+      "full": "images/full/c200_02.jpg",
+      "caption": "山间清晨 · 2024",
+      "roll": "fuji-c200",
+      "type": "landscape"
+    }
+  ]
+}

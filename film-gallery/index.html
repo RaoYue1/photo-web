@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>我的胶片摄影集</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="site-header">
+    <div class="masthead">
+        <p class="kicker">Film Photography · 35mm</p>
+        <h1 class="site-title" id="siteTitle">我的胶片摄影集</h1>
+        <p class="statement">用银盐与光的偶然，留住不会重来的瞬间。</p>
+    </div>
+
+    <div class="controls">
+        <!-- 维度切换器：按胶卷 / 按类型 -->
+        <div class="dimension-switch" id="dimensionSwitch" role="tablist" aria-label="分类维度"></div>
+    </div>
+</header>
+
+<!-- 子分类 tab：随维度动态生成 -->
+<nav class="category-tabs" id="categoryTabs" aria-label="分类导航"></nav>
+
+<main class="gallery">
+    <!-- 缩略图网格 -->
+    <div class="photo-grid" id="photoGrid"></div>
+    <!-- 加载/错误提示 -->
+    <p class="status-msg" id="statusMsg" hidden></p>
+</main>
+
+<footer class="site-footer">
+    <span class="rule" aria-hidden="true"></span>
+    <p class="footer-text">Shot on film · 暗房冲洗 · <span id="footerYear"></span></p>
+</footer>
+
+<!-- 灯箱 -->
+<div class="lightbox" id="lightbox" hidden aria-hidden="true">
+    <span class="lightbox-counter" id="lightboxCounter"></span>
+    <button class="lightbox-close" id="lightboxClose" aria-label="关闭">&times;</button>
+    <button class="lightbox-prev" id="lightboxPrev" aria-label="上一张">&#10094;</button>
+    <figure class="lightbox-figure">
+        <img class="lightbox-img" id="lightboxImg" alt="" />
+        <figcaption class="lightbox-caption" id="lightboxCaption"></figcaption>
+    </figure>
+    <button class="lightbox-next" id="lightboxNext" aria-label="下一张">&#10095;</button>
+</div>
+
+<script src="js/gallery.js"></script>
+</body>
+</html>
