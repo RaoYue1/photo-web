@@ -1,0 +1,37 @@
+{
+  "title" : "我的胶片摄影集",
+  "rolls" : [ {
+    "id" : "kodak-portra-400",
+    "name" : "Portra 400 · 夏日"
+  }, {
+    "id" : "fuji-c200",
+    "name" : "Fuji C200 · 日常"
+  } ],
+  "types" : [ {
+    "id" : "street",
+    "name" : "扫街"
+  }, {
+    "id" : "landscape",
+    "name" : "风景"
+  }, {
+    "id" : "portrait",
+    "name" : "人像"
+  } ],
+  "photos" : [ {
+    "id" : "c945adf2-f504-44a3-b814-5660689a0a2b",
+    "thumb" : "/media/thumbs/c945adf2-f504-44a3-b814-5660689a0a2b.jpg",
+    "full" : "/media/full/c945adf2-f504-44a3-b814-5660689a0a2b.jpg",
+    "caption" : "外滩",
+    "roll" : "kodak-portra-400",
+    "type" : "street",
+    "createdAt" : "2026-06-19T12:30:43.502598Z"
+  }, {
+    "id" : "8cb2c3ae-65fe-4cdd-94b7-b079d37c3f04",
+    "thumb" : "/media/thumbs/8cb2c3ae-65fe-4cdd-94b7-b079d37c3f04.jpg",
+    "full" : "/media/full/8cb2c3ae-65fe-4cdd-94b7-b079d37c3f04.jpg",
+    "caption" : "高架下",
+    "roll" : "kodak-portra-400",
+    "type" : "street",
+    "createdAt" : "2026-06-19T12:25:51.727647Z"
+  } ]
+}

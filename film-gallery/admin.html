@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>上传照片 · 我的胶片摄影集</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="admin-header">
+    <a class="back-link" href="index.html">← 返回相册</a>
+    <p class="kicker">Darkroom Console · Upload</p>
+    <h1>新一卷，<br><em>从这里显影。</em></h1>
+</header>
+
+<main class="admin-layout">
+    <section class="upload-panel" aria-labelledby="uploadTitle">
+        <div class="section-heading">
+            <span>01</span>
+            <div>
+                <h2 id="uploadTitle">上传作品</h2>
+                <p>支持 JPEG、PNG，单张不超过 20MB。</p>
+            </div>
+        </div>
+
+        <form id="uploadForm">
+            <label class="drop-zone" id="dropZone">
+                <input id="imageInput" name="image" type="file" accept="image/jpeg,image/png" required />
+                <span class="drop-number">＋</span>
+                <strong>选择一张照片</strong>
+                <small>或拖放至此处</small>
+                <img id="preview" alt="待上传图片预览" hidden />
+            </label>
+
+            <div class="field-grid">
+                <label class="field field-wide">
+                    <span>照片说明</span>
+                    <input name="caption" maxlength="100" placeholder="例如：海边 · 2026" required />
+                </label>
+                <label class="field">
+                    <span>胶卷</span>
+                    <select id="rollSelect" name="roll" required></select>
+                </label>
+                <label class="field">
+                    <span>摄影类型</span>
+                    <select id="typeSelect" name="type" required></select>
+                </label>
+                <label class="field field-wide">
+                    <span>管理密钥</span>
+                    <input id="adminKey" type="password" autocomplete="current-password" placeholder="由 PHOTO_WEB_ADMIN_KEY 配置" required />
+                </label>
+            </div>
+
+            <div class="form-actions">
+                <button class="upload-button" id="uploadButton" type="submit">开始上传 <span>↗</span></button>
+                <p class="form-status" id="formStatus" role="status"></p>
+            </div>
+        </form>
+    </section>
+
+    <aside class="recent-panel" aria-labelledby="recentTitle">
+        <div class="section-heading">
+            <span>02</span>
+            <div>
+                <h2 id="recentTitle">最近入库</h2>
+                <p>可在这里核对或删除已上传作品。</p>
+            </div>
+        </div>
+        <div class="recent-list" id="recentList"></div>
+    </aside>
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

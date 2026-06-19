@@ -9,6 +9,7 @@
     "use strict";
 
     var data = null;
+    var apiBase = (window.PHOTO_API_BASE || "").replace(/\/$/, "");
 
     // 当前视图状态
     var state = {
@@ -59,17 +60,31 @@
     // ---- 数据加载（T005）----
     function loadData() {
         showStatus("加载中…");
-        return fetch("data/albums.json")
+        var apiUrl = apiBase ? apiBase + "/api/albums" : "/api/albums";
+        return fetch(apiUrl)
             .then(function (res) {
                 if (!res.ok) throw new Error("HTTP " + res.status);
                 return res.json();
             })
             .then(function (json) {
                 data = json;
+                data.photos.forEach(function (photo) {
+                    if (apiBase && photo.thumb && photo.thumb.charAt(0) === "/") photo.thumb = apiBase + photo.thumb;
+                    if (apiBase && photo.full && photo.full.charAt(0) === "/") photo.full = apiBase + photo.full;
+                });
                 showStatus("");
             })
+            .catch(function () {
+                return fetch("data/albums.json").then(function (res) {
+                    if (!res.ok) throw new Error("HTTP " + res.status);
+                    return res.json();
+                }).then(function (json) {
+                    data = json;
+                    showStatus("");
+                });
+            })
             .catch(function (err) {
-                showStatus("加载失败，请检查 data/albums.json 是否存在。(" + err.message + ")");
+                showStatus("相册数据加载失败，请确认后端服务已启动。(" + err.message + ")");
                 throw err;
             });
     }

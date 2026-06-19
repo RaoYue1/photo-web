@@ -97,7 +97,22 @@ body {
     padding: 0 clamp(20px, 5vw, 56px);
 }
 
-.site-header .controls { padding: 0; }
+.site-header .controls {
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.admin-link {
+    color: var(--ink-faint);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.3s var(--ease);
+}
+.admin-link:hover { color: var(--accent); }
 
 .dimension-switch {
     display: inline-flex;
