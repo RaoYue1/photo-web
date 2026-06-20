@@ -3,20 +3,20 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>上传照片 · 我的胶片摄影集</title>
+    <title>暗房管理台 · 我的胶片摄影集</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="css/admin.css" />
+    <link rel="stylesheet" href="css/style.css?v=20260620" />
+    <link rel="stylesheet" href="css/admin.css?v=20260620" />
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
 
 <header class="admin-header">
     <a class="back-link" href="index.html">← 返回相册</a>
-    <p class="kicker">Darkroom Console · Upload</p>
-    <h1>新一卷，<br><em>从这里显影。</em></h1>
+    <p class="kicker">Darkroom Console · Archive</p>
+    <h1>整理光，<br><em>也整理时间。</em></h1>
 </header>
 
 <main class="admin-layout">
@@ -64,19 +64,66 @@
         </form>
     </section>
 
-    <aside class="recent-panel" aria-labelledby="recentTitle">
+    <aside class="taxonomy-panel" aria-labelledby="taxonomyTitle">
         <div class="section-heading">
             <span>02</span>
             <div>
-                <h2 id="recentTitle">最近入库</h2>
-                <p>可在这里核对或删除已上传作品。</p>
+                <h2 id="taxonomyTitle">分类档案</h2>
+                <p>增加胶卷与摄影类型，随时保持目录清晰。</p>
+            </div>
+        </div>
+
+        <div class="taxonomy-groups">
+            <section class="taxonomy-group">
+                <div class="taxonomy-title">
+                    <div>
+                        <span class="taxonomy-eyebrow">Film stock</span>
+                        <h3>胶卷</h3>
+                    </div>
+                    <span class="taxonomy-count" id="rollCount">0 卷</span>
+                </div>
+                <form class="taxonomy-form" id="rollForm">
+                    <label class="sr-only" for="rollName">胶卷名称</label>
+                    <input id="rollName" maxlength="50" placeholder="Kodak Gold 200" required />
+                    <button type="submit" aria-label="新增胶卷"><span>加入</span><b aria-hidden="true">↗</b></button>
+                </form>
+                <div class="taxonomy-list" id="rollList"></div>
+            </section>
+
+            <section class="taxonomy-group">
+                <div class="taxonomy-title">
+                    <div>
+                        <span class="taxonomy-eyebrow">Photographic genre</span>
+                        <h3>摄影类型</h3>
+                    </div>
+                    <span class="taxonomy-count" id="typeCount">0 类</span>
+                </div>
+                <form class="taxonomy-form" id="typeForm">
+                    <label class="sr-only" for="typeName">摄影类型名称</label>
+                    <input id="typeName" maxlength="50" placeholder="建筑 / 人像 / 街头" required />
+                    <button type="submit" aria-label="新增摄影类型"><span>加入</span><b aria-hidden="true">↗</b></button>
+                </form>
+                <div class="taxonomy-list" id="typeList"></div>
+            </section>
+        </div>
+
+        <p class="panel-status" id="taxonomyStatus" role="status"></p>
+    </aside>
+
+    <section class="library-panel" aria-labelledby="libraryTitle">
+        <div class="section-heading">
+            <span>03</span>
+            <div>
+                <h2 id="libraryTitle">作品索引</h2>
+                <p><span id="photoCount">0</span> 张作品 · 可在这里永久删除照片与文件。</p>
             </div>
         </div>
         <div class="recent-list" id="recentList"></div>
-    </aside>
+        <p class="panel-status" id="libraryStatus" role="status"></p>
+    </section>
 </main>
 
-<script src="js/config.js"></script>
-<script src="js/admin.js"></script>
+<script src="js/config.js?v=20260620"></script>
+<script src="js/admin.js?v=20260620"></script>
 </body>
 </html>
